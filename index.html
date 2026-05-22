@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aetheris - 粒子物理與音訊合成流體畫布</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-aurora">
+    
+    <!-- Core Interactive Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Main Application Wrapper -->
+    <div id="app" class="studio-container">
+        
+        <!-- ================= TOP CONTROL BAR ================= -->
+        <header class="studio-header">
+            <div class="header-logo">
+                <h1 class="logo-text">AETHERIS</h1>
+                <span class="logo-sub">粒子物理與音訊合成實驗室</span>
+            </div>
+            
+            <div class="header-controls">
+                <div class="preset-selector">
+                    <label for="sel-physics-preset">粒子預設：</label>
+                    <select id="sel-physics-preset">
+                        <option value="galaxy">星系軌道 (Galaxy)</option>
+                        <option value="chaos">混沌風暴 (Chaos Storm)</option>
+                        <option value="fountain">流體噴泉 (Fountain)</option>
+                        <option value="blackhole">黑洞吸引 (Black Hole)</option>
+                        <option value="matrix">雨滴流動 (Rain Flow)</option>
+                    </select>
+                </div>
+                
+                <div class="theme-switcher">
+                    <button class="theme-btn active" data-theme="aurora" title="極光綠藍">極光</button>
+                    <button class="theme-btn" data-theme="neon" title="星空霓虹">霓虹</button>
+                    <button class="theme-btn" data-theme="magma" title="火山熔岩">熔岩</button>
+                    <button class="theme-btn" data-theme="digital" title="矩陣數位">矩陣</button>
+                    <button class="theme-btn" data-theme="cyber" title="賽博邊緣">賽博</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================= MAIN DASHBOARD BODY ================= -->
+        <main class="studio-main">
+            
+            <!-- LEFT PANEL: SYNTH & SOUND CONTROLLERS -->
+            <section class="panel glass-panel left-panel">
+                <div class="panel-header">
+                    <h2>🎹 多音色合成器 (Synthesizer)</h2>
+                </div>
+                <div class="panel-body">
+                    <!-- Waveform Selector -->
+                    <div class="control-group">
+                        <label>合成器波形</label>
+                        <div class="wave-selector">
+                            <button class="wave-btn active" data-wave="sine">正弦波 (Sine)</button>
+                            <button class="wave-btn" data-wave="triangle">三角波 (Tri)</button>
+                            <button class="wave-btn" data-wave="sawtooth">鋸齒波 (Saw)</button>
+                            <button class="wave-btn" data-wave="square">方波 (Square)</button>
+                        </div>
+                    </div>
+
+                    <!-- Envelope Controls -->
+                    <div class="slider-grid">
+                        <div class="slider-item">
+                            <div class="slider-label">
+                                <span>起音 (Attack)</span>
+                                <span id="val-attack">0.1s</span>
+                            </div>
+                            <input type="range" id="slider-attack" min="1" max="100" value="10">
+                        </div>
+                        <div class="slider-item">
+                            <div class="slider-label">
+                                <span>釋音 (Release)</span>
+                                <span id="val-release">0.5s</span>
+                            </div>
+                            <input type="range" id="slider-release" min="5" max="200" value="50">
+                        </div>
+                    </div>
+
+                    <!-- Filter / Delay Effects -->
+                    <div class="panel-divider">音效器 (Effects)</div>
+                    <div class="slider-grid">
+                        <div class="slider-item">
+                            <div class="slider-label">
+                                <span>低通濾波 (Lowpass)</span>
+                                <span id="val-filter">2000Hz</span>
+                            </div>
+                            <input type="range" id="slider-filter" min="200" max="8000" value="2000">
+                        </div>
+                        <div class="slider-item">
+                            <div class="slider-label">
+                                <span>空間回音 (Delay Echo)</span>
+                                <span id="val-delay">30%</span>
+                            </div>
+                            <input type="range" id="slider-delay" min="0" max="100" value="30">
+                        </div>
+                    </div>
+
+                    <!-- Keyboard visual layout -->
+                    <div class="synth-keyboard-wrapper">
+                        <p class="kb-hint">滑鼠點擊或按鍵盤 A S D F G H J K L 播放</p>
+                        <div class="keyboard" id="visual-keyboard">
+                            <!-- Keys generated in JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: PARTICLE PARAMETERS & INTERACTION -->
+            <section class="panel glass-panel right-panel">
+                <div class="panel-header">
+                    <h2>✨ 物理參數控制 (Physics Engine)</h2>
+                </div>
+                <div class="panel-body">
+                    <!-- Particle settings -->
+                    <div class="slider-grid">
+                        <div class="slider-item">
+                            <div class="slider-label">
+                                <span>粒子數量 (Count)</span>
+                                <span id="val-count">2000</span>
+                            </div>
+                            <input type="range" id="slider-count" min="200" max="4000" step="100" value="2000">
+                        </div>
+                        <div class="slider-item">
+                            <div class="slider-label">
+                                <span>引力強度 (Gravity / Speed)</span>
+                                <span id="val-speed">1.5</span>
+                            </div>
+                            <input type="range" id="slider-speed" min="1" max="50" value="15">
+                        </div>
+                        <div class="slider-item">
+                            <div class="slider-label">
+                                <span>摩擦力 (Friction / Trail)</span>
+                                <span id="val-trail">90%</span>
+                            </div>
+                            <input type="range" id="slider-trail" min="50" max="99" value="90">
+                        </div>
+                    </div>
+
+                    <div class="panel-divider">滑鼠互動模式</div>
+                    <div class="interaction-modes">
+                        <button class="mode-btn active" data-mode="attract">磁力吸引 (Attract)</button>
+                        <button class="mode-btn" data-mode="repel">推開斥力 (Repel)</button>
+                        <button class="mode-btn" data-mode="vortex">星系漩渦 (Vortex)</button>
+                    </div>
+
+                    <!-- Realtime FPS and status -->
+                    <div class="stats-box">
+                        <div class="stat-item">引擎幀率: <span id="stat-fps">60</span> FPS</div>
+                        <div class="stat-item">共振強度: <span id="stat-resonance">0%</span></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ================= BOTTOM PANEL: SEQUENCER BEAT MACHINE ================= -->
+        <footer class="studio-footer glass-panel">
+            <div class="sequencer-header">
+                <div class="seq-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <h3>🥁 本機鼓機步進器 (8-Step Beat Sequencer)</h3>
+                </div>
+                <div class="seq-controls">
+                    <button class="btn btn-primary" id="btn-seq-play">▶ 播放節奏</button>
+                    <div class="bpm-control">
+                        <label for="slider-bpm">BPM:</label>
+                        <input type="range" id="slider-bpm" min="60" max="200" value="120">
+                        <span id="val-bpm">120</span>
+                    </div>
+                    <button class="btn btn-outline" id="btn-seq-clear">清除重置</button>
+                </div>
+            </div>
+            
+            <div class="sequencer-matrix" id="sequencer-grid">
+                <!-- Drum Sequencer lines: Kick, Snare, Hi-hat, Beep -->
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Audio permission notification banner -->
+    <div id="audio-banner" class="audio-banner">
+        <span>🎧 點擊頁面任意地方啟用 Web Audio 音效與合成器</span>
+    </div>
+
+    <!-- Main Application Javascript -->
+    <script src="app.js"></script>
+</body>
+</html>

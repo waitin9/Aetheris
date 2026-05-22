@@ -1,0 +1,639 @@
+/* ==========================================================================
+   Aetheris CSS Stylesheet
+   Design Language: Futuristic Glassmorphism, Neon HUD, Customizable Themes
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Theme Configurations
+   -------------------------------------------------------------------------- */
+:root {
+    --font-orbitron: 'Orbitron', sans-serif;
+    --font-sans: 'Outfit', 'Noto Sans TC', sans-serif;
+    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Theme: Aurora (Default) */
+.theme-aurora {
+    --bg-base: #040907;
+    --panel-bg: rgba(8, 22, 17, 0.45);
+    --panel-border: rgba(56, 189, 248, 0.15);
+    --accent: #10b981; /* Aurora Emerald */
+    --accent-glow: rgba(16, 185, 129, 0.4);
+    --secondary: #0ea5e9; /* Sky Blue */
+    --text-main: #e2e8f0;
+    --text-muted: #64748b;
+    --active-step: #10b981;
+}
+
+/* Theme: Starry Neon */
+.theme-neon {
+    --bg-base: #06020f;
+    --panel-bg: rgba(18, 10, 36, 0.45);
+    --panel-border: rgba(168, 85, 247, 0.18);
+    --accent: #d946ef; /* Neon Pink */
+    --accent-glow: rgba(217, 70, 239, 0.4);
+    --secondary: #6366f1; /* Purple */
+    --text-main: #f8fafc;
+    --text-muted: #64748b;
+    --active-step: #d946ef;
+}
+
+/* Theme: Magma Volcano */
+.theme-magma {
+    --bg-base: #0d0402;
+    --panel-bg: rgba(31, 12, 8, 0.5);
+    --panel-border: rgba(239, 68, 68, 0.15);
+    --accent: #f97316; /* Fiery Orange */
+    --accent-glow: rgba(249, 115, 22, 0.45);
+    --secondary: #ef4444; /* Flame Red */
+    --text-main: #fef2f2;
+    --text-muted: #8c716c;
+    --active-step: #f97316;
+}
+
+/* Theme: Digital Rain (Matrix) */
+.theme-digital {
+    --bg-base: #000000;
+    --panel-bg: rgba(0, 15, 5, 0.65);
+    --panel-border: #00ff6633;
+    --accent: #00ff66; /* Matrix Green */
+    --accent-glow: rgba(0, 255, 102, 0.35);
+    --secondary: #008833;
+    --text-main: #00ff66;
+    --text-muted: #005522;
+    --active-step: #00ff66;
+}
+
+/* Theme: Cyberpunk Edge */
+.theme-cyber {
+    --bg-base: #050508;
+    --panel-bg: rgba(10, 10, 15, 0.85);
+    --panel-border: #3f3f50;
+    --accent: #f0e600; /* Cyber Yellow */
+    --accent-glow: rgba(240, 230, 0, 0.3);
+    --secondary: #ff007f; /* Hot Magenta */
+    --text-main: #00ffcc; /* Cyan */
+    --text-muted: #4a4a5e;
+    --active-step: #ff007f;
+}
+
+/* --------------------------------------------------------------------------
+   2. Core Layout & Base Elements
+   -------------------------------------------------------------------------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-main);
+    background-color: var(--bg-base);
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+    user-select: none;
+}
+
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: auto; /* Allow mouse interaction directly */
+}
+
+/* UI Overlay container */
+.studio-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    pointer-events: none; /* Let canvas receive clicks outside UI panels */
+}
+
+/* Enable pointer events specifically on interactive UI panels */
+.studio-header, 
+.panel, 
+.studio-footer,
+.audio-banner {
+    pointer-events: auto;
+}
+
+/* --------------------------------------------------------------------------
+   3. Glassmorphic Panels
+   -------------------------------------------------------------------------- */
+.glass-panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: border-color var(--transition-normal);
+}
+.glass-panel:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.panel-header {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--panel-border);
+}
+.panel-header h2 {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text-main);
+    text-transform: uppercase;
+}
+
+.panel-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.panel-divider {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--secondary);
+    margin: 8px 0 4px;
+    border-bottom: 1px dashed var(--panel-border);
+    padding-bottom: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Header Layout & Custom Brand
+   -------------------------------------------------------------------------- */
+.studio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+}
+
+.logo-text {
+    font-family: var(--font-orbitron);
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #fff;
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+.logo-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-left: 10px;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.preset-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+.preset-selector select {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid var(--panel-border);
+    color: var(--text-main);
+    padding: 6px 12px;
+    border-radius: 6px;
+    outline: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Theme Switcher Options */
+.theme-switcher {
+    display: flex;
+    gap: 6px;
+}
+.theme-btn {
+    border: 1px solid var(--panel-border);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-muted);
+    padding: 4px 10px;
+    font-size: 11px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+.theme-btn:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.08);
+}
+.theme-btn.active {
+    background-color: var(--accent);
+    color: #000;
+    font-weight: 700;
+    border-color: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* --------------------------------------------------------------------------
+   5. Interactive Grid Columns
+   -------------------------------------------------------------------------- */
+.studio-main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 360px 1fr 340px; /* Middle space remains open for canvas visuals */
+    gap: 20px;
+    overflow: hidden;
+}
+@media (max-width: 1024px) {
+    .studio-main {
+        grid-template-columns: 320px 0px 300px;
+    }
+}
+@media (max-width: 768px) {
+    .studio-main {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+    .right-panel {
+        display: none;
+    }
+}
+
+.left-panel, .right-panel {
+    height: 100%;
+    overflow-y: auto;
+}
+
+/* --------------------------------------------------------------------------
+   6. Controls UI & Sliders
+   -------------------------------------------------------------------------- */
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.control-group label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.wave-selector {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+}
+.wave-btn {
+    padding: 8px;
+    font-size: 11px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--panel-border);
+    color: var(--text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+.wave-btn:hover {
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.04);
+}
+.wave-btn.active {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: inset 0 0 6px rgba(255,255,255,0.05);
+}
+
+/* Sliders */
+.slider-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.slider-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-main);
+}
+.slider-label span:nth-child(2) {
+    color: var(--accent);
+    font-family: var(--font-orbitron);
+    font-size: 10px;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 2px;
+    outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    box-shadow: 0 0 6px var(--accent-glow);
+    transition: transform 0.1s;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.3);
+}
+
+/* Interaction Mode buttons */
+.interaction-modes {
+    display: flex;
+    gap: 6px;
+}
+.mode-btn {
+    flex: 1;
+    padding: 8px;
+    font-size: 11px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--panel-border);
+    color: var(--text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+.mode-btn:hover {
+    color: var(--text-main);
+}
+.mode-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(255,255,255,0.05);
+}
+
+/* Stats Box */
+.stats-box {
+    margin-top: auto;
+    border-top: 1px solid var(--panel-border);
+    padding-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--font-orbitron);
+}
+
+/* --------------------------------------------------------------------------
+   7. Piano Keyboard
+   -------------------------------------------------------------------------- */
+.synth-keyboard-wrapper {
+    margin-top: 6px;
+}
+.kb-hint {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 8px;
+}
+.keyboard {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    height: 120px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+    padding: 4px;
+    overflow: hidden;
+}
+.key {
+    flex: 1;
+    position: relative;
+    margin: 0 2px;
+    background: #e2e8f0;
+    border-radius: 0 0 4px 4px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 8px;
+    color: #1e293b;
+    font-size: 10px;
+    font-weight: 700;
+    transition: background var(--transition-fast);
+}
+.key span {
+    font-size: 9px;
+    color: #64748b;
+    margin-top: 4px;
+}
+.key.black {
+    background: #1e293b;
+    color: #fff;
+    height: 65%;
+    z-index: 2;
+    margin-left: -7%;
+    margin-right: -7%;
+    border-radius: 0 0 3px 3px;
+}
+.key.black span {
+    color: #94a3b8;
+}
+
+/* Pressed States */
+.key:active, .key.pressed {
+    background: var(--accent);
+    color: #000;
+    transform: translateY(1px);
+}
+.key.black:active, .key.black.pressed {
+    background: var(--secondary);
+    color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   8. Sequencer Beat Machine Grid
+   -------------------------------------------------------------------------- */
+.studio-footer {
+    padding: 16px 20px;
+}
+
+.sequencer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.seq-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.seq-title h3 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.seq-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.btn {
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: all var(--transition-fast);
+}
+.btn-primary {
+    background: var(--accent);
+    color: #000;
+}
+.btn-primary:hover {
+    box-shadow: 0 0 10px var(--accent-glow);
+    transform: translateY(-1px);
+}
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--panel-border);
+    color: var(--text-main);
+}
+.btn-outline:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+.bpm-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+.bpm-control input[type="range"] {
+    width: 80px;
+}
+.bpm-control span {
+    font-family: var(--font-orbitron);
+    font-size: 11px;
+    width: 25px;
+    color: var(--accent);
+}
+
+.sequencer-matrix {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.seq-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.seq-row-label {
+    width: 60px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+.seq-steps {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+}
+.seq-cell {
+    height: 24px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--panel-border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+}
+.seq-cell:hover {
+    border-color: rgba(255,255,255,0.25);
+    background: rgba(255, 255, 255, 0.03);
+}
+.seq-cell.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 6px var(--accent-glow);
+}
+.seq-cell.playing-step {
+    border-color: #fff;
+}
+.seq-cell.playing-step::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.2);
+    border-radius: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Active Notification Banner
+   -------------------------------------------------------------------------- */
+.audio-banner {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid #10b98155;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #10b981;
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    animation: pulseGlow 2s infinite alternate;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    pointer-events: none;
+    transition: opacity var(--transition-normal);
+}
+.audio-banner.hidden {
+    opacity: 0;
+}
+
+@keyframes pulseGlow {
+    from { box-shadow: 0 0 5px rgba(16,185,129,0.1); }
+    to { box-shadow: 0 0 15px rgba(16,185,129,0.3); }
+}
+
+@keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+    animation: spin-slow 8s linear infinite;
+}
